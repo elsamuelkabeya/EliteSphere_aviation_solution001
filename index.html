@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>ELITESPHERE | Global Aviation Technical Support</title>
+  <meta name="description" content="ELITESPHERE provides rapid AOG response, aircraft maintenance, parts sourcing, MRO coordination, and regulatory consulting — operational 24/7 for global operators.">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-primary: #FFFFFF;
+      --bg-secondary: #F8F9FC;
+      --bg-tertiary: #F0F2F8;
+      --text-primary: #1A1A2E;
+      --text-secondary: #4A5568;
+      --text-tertiary: #6B7A8F;
+      --accent-gold: #D4AF37;
+      --accent-gold-dark: #B8942E;
+      --accent-gold-light: #F5E6B8;
+      --border-subtle: rgba(0, 0, 0, 0.06);
+      --gradient-gold: linear-gradient(135deg, #D4AF37 0%, #F3E5AB 100%);
+      --gradient-gold-dark: linear-gradient(135deg, #B8942E 0%, #D4AF37 100%);
+      --gradient-light: linear-gradient(135deg, #F8F9FC 0%, #F0F2F8 100%);
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 8px 25px rgba(0, 0, 0, 0.05);
+      --shadow-lg: 0 15px 40px rgba(0, 0, 0, 0.08);
+      --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+      --ease-spring: cubic-bezier(0.34, 1.2, 0.64, 1);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* Splash Screen */
+    .splash-overlay {
+      position: fixed;
+      inset: 0;
+      background: #FFFFFF;
+      z-index: 10000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      transition: opacity 1s ease, visibility 0s linear 1s;
+      opacity: 1;
+      visibility: visible;
+    }
+    .splash-overlay.fade-out {
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.9s ease, visibility 0s linear 0.9s;
+    }
+    .splash-inner {
+      text-align: center;
+      transform: translateY(8px);
+      opacity: 0;
+      animation: splashGlideIn 0.7s var(--ease-spring) forwards;
+    }
+    @keyframes splashGlideIn {
+      0% { opacity: 0; transform: translateY(20px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .splash-company {
+      font-family: 'Space Grotesk', monospace;
+      font-size: clamp(1rem, 4vw, 1.4rem);
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      background: var(--gradient-gold-dark);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+    }
+    .splash-logo img {
+      width: 140px;
+      height: auto;
+    }
+    .splash-motto {
+      font-family: 'Space Grotesk', monospace;
+      font-size: clamp(0.7rem, 2.5vw, 0.9rem);
+      letter-spacing: 0.25em;
+      color: var(--accent-gold-dark);
+      text-transform: uppercase;
+      margin-top: 1.5rem;
+    }
+    .splash-welcome {
+      font-size: 1rem;
+      color: var(--text-tertiary);
+      margin-top: 0.75rem;
+    }
+
+    /* Status Badge */
+    .status-badge {
+      position: fixed;
+      bottom: 1.2rem;
+      right: 1.2rem;
+      z-index: 1001;
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--accent-gold);
+      border-radius: 40px;
+      padding: 0.45rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--accent-gold-dark);
+      pointer-events: none;
+      box-shadow: var(--shadow-sm);
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background: #2ECC71;
+      border-radius: 50%;
+      animation: pulseGreen 1.8s infinite;
+    }
+    @keyframes pulseGreen {
+      0% { opacity: 0.5; transform: scale(0.8);}
+      100% { opacity: 1; transform: scale(1.2);}
+    }
+
+    /* Header */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 1rem 5%;
+      transition: all 0.3s var(--ease-smooth);
+      background: transparent;
+    }
+    header.scrolled {
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 0.7rem 5%;
+      box-shadow: var(--shadow-sm);
+    }
+    .header-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      text-decoration: none;
+    }
+    .logo-img {
+      height: 44px;
+      width: auto;
+    }
+    .logo-text h1 {
+      font-size: 1rem;
+      font-weight: 700;
+      font-family: 'Space Grotesk', monospace;
+      color: var(--text-primary);
+    }
+    .logo-text p {
+      font-size: 0.55rem;
+      color: var(--accent-gold-dark);
+      letter-spacing: 0.25em;
+    }
+    .desktop-nav {
+      display: flex;
+      gap: 2.2rem;
+      align-items: center;
+    }
+    .nav-link {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-link:hover { color: var(--accent-gold-dark); }
+    .btn-cta-nav {
+      background: var(--gradient-gold-dark);
+      color: white;
+      padding: 0.5rem 1.3rem;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+    .mobile-menu-btn {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+    .mobile-menu-btn span {
+      width: 26px;
+      height: 2px;
+      background: var(--text-primary);
+      transition: 0.2s;
+    }
+    .mobile-nav {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 80%;
+      max-width: 300px;
+      height: 100vh;
+      background: var(--bg-secondary);
+      z-index: 999;
+      padding: 5rem 2rem;
+      transition: right 0.35s;
+    }
+    .mobile-nav.active { right: 0; }
+    .mobile-nav a {
+      display: block;
+      padding: 1rem 0;
+      color: var(--text-secondary);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.3);
+      backdrop-filter: blur(4px);
+      z-index: 998;
+      opacity: 0;
+      visibility: hidden;
+    }
+    .overlay.active { opacity: 1; visibility: visible; }
+
+    /* ===== HERO SECTION with faster transitions ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      padding: 8rem 5% 5rem;
+      overflow: hidden;
+      background: var(--bg-primary);
+    }
+    .hero-media {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .hero-media .media-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.8s var(--ease-smooth);
+      object-fit: cover;
+      width: 100%;
+      height: 100%;
+    }
+    .hero-media .media-slide.active {
+      opacity: 1;
+    }
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    /* First slide (index 0) gets white overlay - day background */
+    .hero-media .media-slide:first-child::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.75);
+      z-index: 1;
+    }
+    /* Other slides keep their original colors with subtle dark overlay for readability */
+    .hero-media .media-slide:not(:first-child)::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(10, 22, 40, 0.5);
+      z-index: 1;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .hero-tagline {
+      font-size: 0.8rem;
+      letter-spacing: 0.25em;
+      color: var(--accent-gold-dark);
+      margin-bottom: 1.2rem;
+      text-transform: uppercase;
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      font-weight: 700;
+      font-family: 'Space Grotesk', monospace;
+      margin-bottom: 1rem;
+      color: var(--text-primary);
+    }
+    .hero h1 .gold {
+      background: var(--gradient-gold-dark);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .rotating-text-wrapper {
+      height: 3rem;
+      overflow: hidden;
+      margin: 1rem auto;
+      display: flex;
+      justify-content: center;
+    }
+    .rotating-text {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      font-weight: 500;
+      color: var(--accent-gold-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      animation: rotateText 10s infinite;
+      white-space: nowrap;
+    }
+    @keyframes rotateText {
+      0%, 18% { transform: translateY(0); opacity: 1; }
+      23%, 41% { transform: translateY(-3rem); opacity: 1; }
+      46%, 64% { transform: translateY(-6rem); opacity: 1; }
+      69%, 87% { transform: translateY(-9rem); opacity: 1; }
+      92%, 100% { transform: translateY(0); opacity: 1; }
+    }
+    .rotating-text span {
+      display: block;
+      height: 3rem;
+      line-height: 3rem;
+    }
+    .hero p {
+      color: var(--text-secondary);
+      max-width: 650px;
+      margin: 0 auto 1.5rem;
+    }
+    .cta-container {
+      min-height: 80px;
+      position: relative;
+    }
+    .cta-group {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+      position: absolute;
+      width: 100%;
+      left: 0;
+      top: 0;
+    }
+    .cta-group.active {
+      position: relative;
+      opacity: 1;
+      transform: translateY(0);
+      visibility: visible;
+    }
+    .cta-group.inactive {
+      opacity: 0;
+      transform: translateY(10px);
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .btn-primary {
+      background: var(--gradient-gold-dark);
+      color: white;
+      padding: 0.8rem 2rem;
+      border-radius: 60px;
+      text-decoration: none;
+      font-weight: 700;
+      display: inline-block;
+      transition: 0.2s;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(184, 148, 46, 0.3);
+    }
+    .btn-outline-light {
+      background: transparent;
+      border: 1.5px solid var(--text-secondary);
+      color: var(--text-primary);
+      padding: 0.8rem 2rem;
+      border-radius: 60px;
+      text-decoration: none;
+    }
+    .btn-outline-light:hover {
+      border-color: var(--accent-gold);
+      background: rgba(212, 175, 55, 0.1);
+    }
+
+    /* Sections */
+    section { 
+      padding: 5rem 5%; 
+      position: relative; 
+      z-index: 1; 
+    }
+    section:nth-child(even) {
+      background: var(--bg-secondary);
+    }
+    section:nth-child(odd) {
+      background: var(--bg-primary);
+    }
+    .section-container { 
+      max-width: 1280px; 
+      margin: 0 auto; 
+    }
+    .section-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      color: var(--accent-gold-dark);
+      text-transform: uppercase;
+      margin-bottom: 0.8rem;
+      display: inline-block;
+      background: var(--accent-gold-light);
+      padding: 0.2rem 0.8rem;
+      border-radius: 20px;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 3.5vw, 2.7rem);
+      font-family: 'Space Grotesk', monospace;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: var(--text-primary);
+    }
+
+    /* Vision & Mission Cards */
+    .vm-glow-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    .vision-card, .mission-card {
+      position: relative;
+      background: var(--bg-primary);
+      border-radius: 32px;
+      padding: 2.5rem;
+      border: 1px solid var(--border-subtle);
+      transition: all 0.4s var(--ease-spring);
+      box-shadow: var(--shadow-md);
+    }
+    .vision-card::before, .mission-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--gradient-gold-dark);
+      opacity: 0.8;
+      border-radius: 32px 32px 0 0;
+    }
+    .vision-card:hover, .mission-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+    }
+    .vm-icon { font-size: 2.5rem; margin-bottom: 1.2rem; }
+    .vision-card h3, .mission-card h3 {
+      font-size: 1.6rem;
+      font-family: 'Space Grotesk', monospace;
+      background: var(--gradient-gold-dark);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 1rem;
+    }
+    .vision-card p, .mission-card p {
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+    .vm-highlight {
+      border-left: 3px solid var(--accent-gold);
+      padding-left: 1rem;
+      margin-top: 1rem;
+      font-size: 0.85rem;
+      color: var(--accent-gold-dark);
+      background: var(--accent-gold-light);
+      padding: 0.8rem 1rem;
+      border-radius: 12px;
+    }
+
+    /* Cards grid */
+    .grid-2cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px,1fr)); gap: 2rem; }
+    .card {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 24px;
+      padding: 2rem;
+      transition: all 0.3s ease;
+      box-shadow: var(--shadow-sm);
+    }
+    .card:hover { 
+      transform: translateY(-4px); 
+      box-shadow: var(--shadow-md);
+      border-color: var(--accent-gold);
+    }
+    .card h3 { color: var(--accent-gold-dark); margin-bottom: 1rem; font-size: 1.3rem; }
+    .card ul { list-style: none; }
+    .card li { color: var(--text-tertiary); padding: 0.45rem 0; display: flex; gap: 0.6rem; align-items: center; }
+    .card li::before {
+      content: "✦";
+      color: var(--accent-gold);
+      font-weight: bold;
+    }
+    
+    /* Stats */
+    .stats-flex {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      background: var(--gradient-light);
+      border-radius: 48px;
+      padding: 2.5rem;
+      text-align: center;
+      gap: 1rem;
+      border: 1px solid var(--border-subtle);
+    }
+    .stat-item { flex: 1; min-width: 100px; }
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: 800;
+      background: var(--gradient-gold-dark);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      display: inline-block;
+    }
+
+    /* Form */
+    .combined-form-card {
+      max-width: 580px;
+      margin: 0 auto;
+      background: var(--bg-primary);
+      border-radius: 40px;
+      padding: 2.5rem;
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-lg);
+    }
+    .waitlist-badge {
+      background: var(--accent-gold-light);
+      border: 1px solid var(--accent-gold);
+      border-radius: 100px;
+      padding: 0.3rem 1.2rem;
+      display: inline-block;
+      margin-bottom: 1rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      color: var(--accent-gold-dark);
+    }
+    .divider {
+      display: flex;
+      align-items: center;
+      text-align: center;
+      margin: 2rem 0;
+      color: var(--text-tertiary);
+      font-size: 0.7rem;
+    }
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .divider span { margin: 0 1rem; }
+    input, textarea {
+      width: 100%;
+      padding: 0.9rem 1rem;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 28px;
+      color: var(--text-primary);
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+    }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent-gold);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+    }
+    textarea { min-height: 90px; resize: vertical; }
+    button.submit-btn {
+      width: 100%;
+      background: var(--gradient-gold-dark);
+      border: none;
+      padding: 0.9rem;
+      border-radius: 40px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: 0.2s;
+      color: white;
+    }
+    button.submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(184, 148, 46, 0.3);
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--bg-tertiary);
+      border-top: 1px solid var(--border-subtle);
+      padding: 3rem 5% 1.5rem;
+      margin-top: 3rem;
+    }
+    .footer-inner { max-width: 1280px; margin: 0 auto; }
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 2rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 1.5rem;
+    }
+    .footer-brand-area { flex: 2; min-width: 200px; }
+    .footer-brand-area .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 1rem;
+    }
+    .footer-brand-area .brand img { height: 45px; width: auto; }
+    .footer-brand-area p { color: var(--text-tertiary); font-size: 0.8rem; line-height: 1.6; max-width: 300px; }
+    .footer-links-area { flex: 3; display: flex; justify-content: space-around; flex-wrap: wrap; gap: 2rem; }
+    .footer-col h4 { color: var(--accent-gold-dark); font-size: 0.85rem; margin-bottom: 1rem; }
+    .footer-col a { display: block; color: var(--text-secondary); text-decoration: none; font-size: 0.8rem; margin-bottom: 0.6rem; transition: 0.2s; }
+    .footer-col a:hover { color: var(--accent-gold-dark); transform: translateX(4px); }
+    .footer-bottom-area {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-top: 1rem;
+      font-size: 0.7rem;
+      color: var(--text-tertiary);
+    }
+    .tech-credit strong { color: var(--accent-gold-dark); }
+    .social-links { display: flex; gap: 1rem; }
+    .social-links a { color: var(--text-tertiary); text-decoration: none; }
+
+    @media (max-width: 860px) {
+      .desktop-nav { display: none; }
+      .mobile-menu-btn { display: flex; }
+      .vm-glow-container { grid-template-columns: 1fr; }
+      .footer-top { flex-direction: column; text-align: center; }
+      .footer-brand-area p { margin: 0 auto; }
+      .footer-links-area { justify-content: center; text-align: center; }
+      .footer-bottom-area { flex-direction: column; text-align: center; }
+      .rotating-text { font-size: 0.8rem; white-space: normal; text-align: center; }
+      .rotating-text span { white-space: nowrap; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- SPLASH SCREEN -->
+<div id="splash" class="splash-overlay">
+  <div class="splash-inner">
+    <div class="splash-company">ELITESPHERE AVIATION SOLUTIONS</div>
+    <div class="splash-logo"><img src="logo.png" alt="ELITESPHERE LOGO" onerror="this.src='https://placehold.co/140x140?text=ELITE★'"></div>
+    <div class="splash-motto">WHERE THE ELITES CONNECT</div>
+    <div class="splash-welcome">WELCOME</div>
+  </div>
+</div>
+
+<div class="status-badge"><span class="status-dot"></span><span>PLATFORM UNDER CONSTRUCTION • FULLY OPERATIONAL</span></div>
+
+<header id="header">
+  <div class="header-container">
+    <a href="#" class="logo"><img src="logo.png" alt="ELITESPHERE" class="logo-img" onerror="this.src='https://placehold.co/44x44?text=E'"><div class="logo-text"><h1>ELITESPHERE</h1><p>AVIATION SOLUTIONS</p></div></a>
+    <nav class="desktop-nav">
+      <a href="#about" class="nav-link">About</a>
+      <a href="#services" class="nav-link">Services</a>
+      <a href="#objectives" class="nav-link">Objectives</a>
+      <a href="#waitlist" class="btn-cta-nav">Early Access</a>
+    </nav>
+    <button class="mobile-menu-btn" id="menuToggle"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<nav class="mobile-nav" id="mobileNav">
+  <a href="#about">About</a>
+  <a href="#services">Services</a>
+  <a href="#objectives">Objectives</a>
+  <a href="#waitlist">Early Access</a>
+</nav>
+<div class="overlay" id="overlay"></div>
+
+<!-- DYNAMIC HERO SECTION - Accelerated transitions (5 seconds per slide) -->
+<section class="hero">
+  <div class="hero-media" id="heroMedia">
+    <div class="media-slide active">
+      <img src="https://images.unsplash.com/photo-1542296332-2e4473faf563?w=1600&q=80&auto=format" alt="Aviation maintenance">
+    </div>
+    <div class="media-slide">
+      <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1600&q=80&auto=format" alt="Aircraft hangar">
+    </div>
+    <div class="media-slide">
+      <img src="https://images.unsplash.com/photo-1556388158-158ea5ccacbd?w=1600&q=80&auto=format" alt="AOG support">
+    </div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-tagline">ELITESPHERE AVIATION SOLUTIONS</div>
+    <h1>THE SPHERE WHERE THE <span class="gold">ELITES CONNECT</span></h1>
+    
+    <div class="rotating-text-wrapper">
+      <div class="rotating-text">
+        <span>AOG RESPONSE • UNDER 24 HOURS</span>
+        <span>GLOBAL MRO COORDINATION</span>
+        <span>SPARE PARTS SOURCING • WORLDWIDE</span>
+        <span>ALIGNED WITH AVIATION REGULATIONS</span>
+      </div>
+    </div>
+    
+    <p>Integrated aircraft maintenance, AOG response, spare parts sourcing, MRO coordination & regulatory consulting — operational 24/7 for fleet operators worldwide.</p>
+    
+    <div class="cta-container" id="ctaContainer">
+      <div class="cta-group active" data-cta="0">
+        <a href="#waitlist" class="btn-primary">Request Early Access →</a>
+        <a href="#services" class="btn-outline-light">Explore Capabilities</a>
+      </div>
+      <div class="cta-group inactive" data-cta="1">
+        <a href="#contact" class="btn-primary">24/7 AOG Hotline →</a>
+        <a href="#waitlist" class="btn-outline-light">Join Waitlist</a>
+      </div>
+      <div class="cta-group inactive" data-cta="2">
+        <a href="#services" class="btn-primary">View Maintenance Services →</a>
+        <a href="#contact" class="btn-outline-light">Request Parts</a>
+      </div>
+      <div class="cta-group inactive" data-cta="3">
+        <a href="#waitlist" class="btn-primary">Early Access Platform →</a>
+        <a href="#contact" class="btn-outline-light">Contact Sales</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT + VISION/MISSION -->
+<section id="about">
+  <div class="section-container">
+    <span class="section-label">COMPANY DNA</span>
+    <h2 class="section-title">Bridging Global Aviation Gaps</h2>
+    <p style="color: var(--text-tertiary); margin-bottom: 2rem;">ELITESPHERE is an integrated aviation technical support organization providing maintenance, AOG response, spare parts sourcing, acquisition advisory, and regulatory consulting — with in-house workshop capacity and certified global MRO partnerships.</p>
+    <div class="vm-glow-container">
+      <div class="vision-card"><div class="vm-icon">✨</div><h3>VISION</h3><p>To shape a globally connected aviation ecosystem where operators access reliable, proximate, and cost-efficient technical support without geographic limitation.</p><div class="vm-highlight">A future where maintenance, parts & compliance are no longer constrained by location or delayed response.</div></div>
+      <div class="mission-card"><div class="vm-icon">🚀</div><h3>MISSION</h3><p>Deliver rapid, reliable, and cost-effective aircraft maintenance, spare parts, acquisition advisory & regulatory consulting through a hybrid model: internal technical execution + intelligently structured partner network.</p><div class="vm-highlight">Operational responsiveness | Regulatory precision | Technical excellence | Financial sustainability</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-container">
+    <span class="section-label">SERVICE PILLARS</span>
+    <h2 class="section-title">Integrated Technical Support Solutions</h2>
+    <div class="grid-2cols">
+      <div class="card"><h3>✈ Direct Technical Execution</h3><ul><li>Line maintenance support</li><li>Component inspection & repair</li><li>AOG intervention</li><li>Technical troubleshooting</li></ul></div>
+      <div class="card"><h3>⚙ Extended MRO Coordination</h3><ul><li>Certified MRO partnerships</li><li>Heavy maintenance & specialized repairs</li><li>Cross-border planning</li></ul></div>
+      <div class="card"><h3>📦 Spare Parts & Supply Chain</h3><ul><li>Rapid AOG parts sourcing</li><li>Strategic supplier agreements</li><li>Parts pooling & inventory optimization</li></ul></div>
+      <div class="card"><h3>📋 Aircraft Acquisition & Advisory</h3><ul><li>Pre-purchase inspections</li><li>Lease return & asset evaluation</li><li>Regulatory conformity</li></ul></div>
+      <div class="card"><h3>📜 Regulatory & Compliance</h3><ul><li>Authority communication</li><li>Airworthiness documentation</li><li>Compliance gap analysis</li><li><strong>ALIGNED WITH AVIATION REGULATIONS</strong></li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section>
+  <div class="section-container">
+    <div class="stats-flex" id="statsSection">
+      <div class="stat-item"><span class="stat-number" data-target="24">0</span><div class="stat-label">/7 AOG HOTLINE</div></div>
+      <div class="stat-item"><span class="stat-number" data-target="5">0</span><div class="stat-label">CORE PILLARS</div></div>
+      <div class="stat-item"><span class="stat-number" data-target="0">0</span><div class="stat-label">GLOBAL MRO NETWORK</div></div>
+      <div class="stat-item"><span class="stat-number" data-target="0">0</span><div class="stat-label">COMPLIANT STANDARDS</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- OBJECTIVES -->
+<section id="objectives">
+  <div class="section-container">
+    <span class="section-label">STRATEGIC ROADMAP</span>
+    <h2 class="section-title">Operational & Development Goals</h2>
+    <div class="grid-2cols">
+      <div class="card"><h3>🎯 Operational Objectives</h3><ul><li>Reduce AOG response under 24h</li><li>Expand in-house workshop rating</li><li>Extend line to base maintenance</li><li>High parts sourcing reliability</li><li>QMS aligned with aviation regulations</li></ul></div>
+      <div class="card"><h3>🚀 Strategic Development</h3><ul><li>Formalize certified MRO partnerships</li><li>Launch proprietary digital platform</li><li>Secure aviation authority recognitions</li><li>Regional satellite technical units</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT + WAITLIST -->
+<section id="waitlist">
+  <div class="section-container">
+    <div class="combined-form-card">
+      <div style="text-align:center;"><span class="waitlist-badge">🎯 EARLY ACCESS</span><h3 style="font-size: 1.6rem; margin-bottom: 0.5rem;">Be First to Know</h3><p style="color: var(--text-tertiary); margin-bottom: 1.5rem;">Join the waitlist for exclusive launch access and priority onboarding</p></div>
+      <form id="waitlistForm"><input type="text" id="wl_name" placeholder="Full name" required><input type="email" id="wl_email" placeholder="Professional email" required><input type="text" id="wl_company" placeholder="Company / Organization"><button type="submit" class="submit-btn" id="waitlistBtn">Secure Early Access →</button><div id="wl_feedback" style="margin-top: 0.8rem;"></div></form>
+      <div class="divider"><span>OR REQUEST IMMEDIATE AOG SUPPORT</span></div>
+      <form id="aogForm"><input type="text" id="aog_name" placeholder="Full name *" required><input type="email" id="aog_email" placeholder="Email address *" required><input type="text" id="aog_company" placeholder="Company / Operator"><textarea id="aog_message" placeholder="AOG details / Aircraft type / part number..."></textarea><button type="submit" class="submit-btn" id="aogSubmitBtn">Send AOG Request →</button><div id="aog_feedback" style="margin-top: 0.8rem;"></div></form>
+      <div style="display:flex; justify-content:center; gap:1.5rem; margin-top: 1.5rem;">
+        <a href="mailto:info@elitesphereaviation.com" style="color:var(--accent-gold-dark); text-decoration:none;">📧 info@elitesphereaviation.com</a>
+        <a href="#" id="waDynamic" style="color:var(--accent-gold-dark); text-decoration:none;">📱 WhatsApp AOG</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand-area"><div class="brand"><img src="logo.png" alt="ELITESPHERE" onerror="this.src='https://placehold.co/45x45?text=E'"><div><h3>ELITESPHERE</h3><span>AVIATION SOLUTIONS</span></div></div><p>The sphere where the elites connect — precision, compliance, and operational excellence across global aviation.</p></div>
+      <div class="footer-links-area"><div class="footer-col"><h4>EXPLORE</h4><a href="#about">About Us</a><a href="#services">Services</a><a href="#objectives">Objectives</a><a href="#waitlist">Early Access</a></div><div class="footer-col"><h4>LEGAL</h4><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Compliance Statement</a></div><div class="footer-col"><h4>CONTACT</h4><p>✉ info@elitesphereaviation.com</p><p>📞 +254 798 784 590</p><p>🌍 Global Operations Hub</p></div></div>
+    </div>
+    <div class="footer-bottom-area"><div class="copyright">© 2026 ELITESPHERE Aviation Solutions. All rights reserved.</div><div class="tech-credit">Empowered by <strong>KABEYA TECH GROUP</strong> | Enterprise Technology Partners</div><div class="social-links"><a href="#">LinkedIn</a><a href="#">Twitter</a><a href="#">Instagram</a></div></div>
+  </div>
+</footer>
+
+<script>
+  (function() {
+    // Splash screen
+    const splash = document.getElementById('splash');
+    setTimeout(() => { if(splash) { splash.classList.add('fade-out'); setTimeout(() => splash.style.display='none',1000); } }, 2500);
+    
+    // Mobile menu
+    const menuBtn = document.getElementById('menuToggle'), mobileNav = document.getElementById('mobileNav'), overlayDiv = document.getElementById('overlay');
+    function closeMobile() { menuBtn?.classList.remove('active'); mobileNav?.classList.remove('active'); overlayDiv?.classList.remove('active'); document.body.style.overflow = ''; }
+    function toggleMobile() { menuBtn?.classList.toggle('active'); mobileNav?.classList.toggle('active'); overlayDiv?.classList.toggle('active'); document.body.style.overflow = mobileNav?.classList.contains('active') ? 'hidden' : ''; }
+    menuBtn?.addEventListener('click', toggleMobile); overlayDiv?.addEventListener('click', closeMobile); document.querySelectorAll('.mobile-nav a').forEach(l => l.addEventListener('click', closeMobile));
+    
+    // Sticky header
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => header?.classList.toggle('scrolled', window.scrollY > 40));
+    
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => { anchor.addEventListener('click', function(e) { const target = document.querySelector(this.getAttribute('href')); if(target) { e.preventDefault(); window.scrollTo({ top: target.getBoundingClientRect().top + window.pageYOffset - 75, behavior: 'smooth' }); } }); });
+    
+    // DYNAMIC HERO ROTATION - ACCELERATED (5 seconds per slide, faster transitions)
+    let bgIndex = 0;
+    const bgSlides = document.querySelectorAll('.hero-media .media-slide');
+    const ctaGroups = document.querySelectorAll('.cta-group');
+    let rotationInterval;
+    
+    function rotateHeroContent() {
+      // Rotate background images
+      bgSlides.forEach((slide, i) => {
+        slide.classList.toggle('active', i === bgIndex);
+      });
+      // Rotate CTA buttons
+      ctaGroups.forEach((group, i) => {
+        group.classList.toggle('active', i === bgIndex);
+        group.classList.toggle('inactive', i !== bgIndex);
+      });
+      bgIndex = (bgIndex + 1) % bgSlides.length;
+    }
+    
+    // Start rotation every 5 seconds (accelerated from 8 seconds)
+    rotationInterval = setInterval(rotateHeroContent, 5000);
+    
+    // Cleanup on page unload
+    window.addEventListener('beforeunload', () => { if(rotationInterval) clearInterval(rotationInterval); });
+    
+    // Stats counter animation
+    const statNumbers = document.querySelectorAll('.stat-number');
+    let animated = false;
+    function animateNumbers() {
+      if(animated) return;
+      const statsSection = document.getElementById('statsSection');
+      const rect = statsSection.getBoundingClientRect();
+      if(rect.top < window.innerHeight - 100) {
+        animated = true;
+        statNumbers.forEach(el => {
+          const target = parseInt(el.getAttribute('data-target'));
+          if(target === 0) { 
+            el.innerText = 'Global'; 
+            return; 
+          }
+          let current = 0;
+          const increment = target / 40;
+          const timer = setInterval(() => {
+            current += increment;
+            if(current >= target) { 
+              el.innerText = target; 
+              clearInterval(timer); 
+            } else { 
+              el.innerText = Math.floor(current); 
+            }
+          }, 25);
+        });
+      }
+    }
+    window.addEventListener('scroll', animateNumbers);
+    animateNumbers();
+    
+    // Waitlist form
+    const wlForm = document.getElementById('waitlistForm');
+    const wlFeedback = document.getElementById('wl_feedback');
+    wlForm.addEventListener('submit', (e) => { 
+      e.preventDefault(); 
+      const name = document.getElementById('wl_name').value.trim(); 
+      const email = document.getElementById('wl_email').value.trim(); 
+      if(!name || !email) { 
+        wlFeedback.innerHTML = '<div style="background:rgba(255,70,70,0.15); padding:0.5rem; border-radius:20px;">Please fill name and email</div>'; 
+        return; 
+      } 
+      const waitlist = JSON.parse(localStorage.getItem('elitesphere_waitlist')||'[]'); 
+      waitlist.push({name,email,company:document.getElementById('wl_company').value,time:new Date().toISOString()}); 
+      localStorage.setItem('elitesphere_waitlist',JSON.stringify(waitlist)); 
+      wlFeedback.innerHTML = '<div style="background:rgba(46,204,113,0.15); padding:0.5rem; border-radius:20px;">✓ You\'re on the list! Launch updates coming.</div>'; 
+      wlForm.reset(); 
+      setTimeout(()=>wlFeedback.innerHTML='',3000); 
+    });
+    
+    // AOG form
+    const aogForm = document.getElementById('aogForm');
+    const aogFeedback = document.getElementById('aog_feedback');
+    aogForm.addEventListener('submit', async (e) => { 
+      e.preventDefault(); 
+      const name = document.getElementById('aog_name').value.trim(); 
+      const email = document.getElementById('aog_email').value.trim(); 
+      if(!name || !email) { 
+        aogFeedback.innerHTML = '<div style="background:rgba(255,70,70,0.15); padding:0.5rem; border-radius:20px;">Name and email required</div>'; 
+        return; 
+      } 
+      aogFeedback.innerHTML = '<div style="background:rgba(46,204,113,0.15); padding:0.5rem; border-radius:20px;">✓ Request received! Our AOG team will respond within 2 hours.</div>'; 
+      aogForm.reset(); 
+      setTimeout(()=>aogFeedback.innerHTML='',4000); 
+    });
+    
+    // WhatsApp link
+    document.getElementById('waDynamic').href = 'https://wa.me/254798784590?text=Hello%20ELITESPHERE%2C%20AOG%20support%20needed%20urgently.';
+    
+    // Intersection Observer for cards animation
+    const observer = new IntersectionObserver((entries) => { 
+      entries.forEach(e => { 
+        if(e.isIntersecting) { 
+          e.target.style.opacity = '1'; 
+          e.target.style.transform = 'translateY(0)'; 
+        } 
+      }); 
+    }, { threshold: 0.1 });
+    
+    document.querySelectorAll('.card, .vision-card, .mission-card, .combined-form-card').forEach(el => { 
+      el.style.opacity = '0'; 
+      el.style.transform = 'translateY(25px)'; 
+      el.style.transition = 'opacity 0.5s ease, transform 0.5s ease'; 
+      observer.observe(el); 
+    });
+  })();
+</script>
+</body>
+</html>
